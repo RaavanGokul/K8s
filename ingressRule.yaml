@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prometheusingressrules
+  namespace: monitoring
+spec:
+  ingressClassName: "nginx"
+  rules:
+  - host: "prometheus.a7a4c428b3be443ac9a9dbd881b37906-1691550170.us-east-2.elb.amazonaws.com"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: prometheus-server
+            port:
+              number: 80
+  - host: "alertmanager.a7a4c428b3be443ac9a9dbd881b37906-1691550170.us-east-2.elb.amazonaws.com"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: prometheus-alertm
+            port:
+              number: 9093

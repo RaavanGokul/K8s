@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gkingress
+  namespace: dev-ns
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: "3.16.248.156"
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: springapp-svc
+            port:
+              number: 80
+      - pathType: Prefix
+        path: "/java-web-app"
+        backend:
+          service:
+            name: javawebapp
+            port:
+              number: 80
+      - pathType: Prefix
+        path: "/maven-web-application"
+        backend:
+          service:
+            name: mavensvc
+            port:
+              number: 80

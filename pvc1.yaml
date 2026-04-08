@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: persistentVolumeclaim
+metadata:
+  name: monog-pvc
+  namespace: dev-ns
+spec:
+  accessModes:
+    - ReadWriteOnce
+  VolumeMode: Filesystem
+  resources:
+    requests:
+      storage: 2Gi

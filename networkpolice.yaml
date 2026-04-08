@@ -1,0 +1,42 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mongo-np
+  namespace: dev-ns
+spec:
+  podSelector:
+    matchLabels:
+      app: mongo
+  policyTypes:
+  - Ingress:
+  ingress:
+  - from:
+    - podSelector:
+        matchlabels:
+          app: springapp
+      ports:
+      - protocal: TCP
+        port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mavenwebapp-np
+  namespace: dev-ns
+spec:
+  podSelector:
+    matchLabels:
+      app: mavenwebapp
+  policyTypes:
+  - ingress:
+  ingress:
+  - from:
+    - namespaceSelector:
+      
+    - podSelector:
+        matchlabels:
+          app: javawebapp
+      ports:
+      - protocal: TCP
+        port: 8080
+

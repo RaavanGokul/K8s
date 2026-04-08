@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: javawebapp
+  labels: 
+    app: javawebapp
+  namespace: test-ns
+spec:
+  container:
+  -  name: javawebapp
+     image: dockerhandson/java-web-app:1
+  ports:
+  - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: javawebapp
+  namespace: test-ns
+spec:
+  type: ClusterIP
+  selector:
+    app: javawebapp
+  ports:
+  - port: 80
+    targetPort: 8080

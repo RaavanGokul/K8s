@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Service 
+metadata: 
+  name: mongod-svc
+  namespace: dev-ns
+spec:
+  clusterIP: None
+  selector:
+    app: mongod
+  ports:
+  - port: 27017
+    targetPort: 27017
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongod
+  namespace: dev-ns
+spec:
+  selector:
+    matchLabels:
+      app: mongod
+  serviceName: mongod-svc
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: mongod
+    spec:
+      containers:
+      - name: mongo
+        image: mongo
+        ports:
+        - containerPort: 27017
+        command:
+          - "mongod"
+          - "--bind_ip"
+          - "0.0.0.0"
+          - "--replSet"
+          - "MainRepSet"
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 300m
+          limits:
+            memory: 512Mi
+            cpu: 500m
+        volumeMounts:
+        - name: mongovol
+          mountPath: /data/db
+      volumes:
+      - name: mongovol
+        persistentVolumeClaim:
+          claimName: mongovol
+  volumeClaimTemplates:
+  - metadata:
+      name: mongovol
+    spec: 
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 1Gi
+
+
+
+

@@ -1,0 +1,49 @@
+  apiVersion: v1
+  kind: Namesapce
+  metadata: 
+    name: stage-ns
+    labels: 
+      teamname: staging
+---
+  apiVersion: v1
+  kind: Pod
+  metadata:
+    name: mavenwebapplication-pod
+    labels:
+      app: mavenwebapp
+    namespace: stage-ns
+  spec:
+    containers:
+    - name: mavenwebapp
+      image: raavangokul/maven-web-application:appV4
+      ports:
+      - port: 8080
+    - name: httpd
+      image: httpd
+      ports:
+      - port: 80
+    - name: java-webapp
+      image: raavangokul/java-web-app-docker:appV1.0
+      ports:
+      - port: 9981
+ 
+---
+  apiVersion: v1
+  kind: Service
+  metadata:
+    name: mavenwebapp-svc
+    namesapce: stage-ns
+  spec:
+    type: NodePort
+    selector:
+      app: mavenwebapp
+    ports:
+    - name: mavenwebapp-port
+    - port: 8080
+      targetPort: 8080
+    - name: httpport
+    - port: 80
+      targetPort: 80
+    - name: javaapp-port
+    - port: 9981
+      targetPort: 9981

@@ -1,0 +1,34 @@
+  apiVersion: v1
+  kind: Pod
+  metadata:
+    name: nodeappsvc
+    labels:
+      app: nodeapp
+    namespace: dev-ns
+  spec:
+    containers:
+    - name: javanodeapp
+      image: dockerhandson/node-app-mss:2
+      ports:
+      - containerPort: 9981
+    - name: httpd
+      image: httpd
+      ports:
+      - containerPort: 80
+---
+  apiVersion: v1
+  kind: Service
+  metadata: 
+    name: nodeappsvc
+    namespace: dev-ns
+  spec:
+    type: NodePort
+    selector:
+      app: nodeapp
+    ports:
+    - name: nodeappport
+      port: 9981
+      targetPort: 9981
+    - name: httpport
+      port: 80
+      targetPort: 80
